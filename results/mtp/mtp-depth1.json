@@ -1,0 +1,373 @@
+{
+  "depth": 1,
+  "cases": {
+    "zh": [
+      {
+        "elapsed_s": 5.9523,
+        "completion_tokens": 153,
+        "client_tok_s": 25.704,
+        "content": "# MoE 模型：推理快 vs. 训练贵\n\n## 推理快的原因\n\nMoE 模型在推理时，每个 token 只激活少数几个专家（如 8 选 2），实际参与计算的参数量远小于模型的总参数量，因此单次推理的计算量（FLOPs）大幅降低。\n\n## 训练成本高的原因\n\n训练时需要所有专家同时处理不同样本，导致模型总参数量巨大、显存占用高；同时负载均衡、通信开销（多专家分布在不同设备上）以及路由学习的不稳定性，都进一步推高了训练的时间和资源成本。\n\n---\n\n**一句话总结：** 推理时\"按需调用\"所以快，训练时\"全员上阵\"所以贵。",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 2182.79,
+          "prompt_per_token_ms": 55.96897435897436,
+          "prompt_per_second": 17.867041721833065,
+          "predicted_n": 153,
+          "predicted_ms": 3764.077,
+          "predicted_per_token_ms": 24.763664473684212,
+          "predicted_per_second": 40.381745644416945,
+          "draft_n": 88,
+          "draft_n_accepted": 64
+        },
+        "usage": {
+          "completion_tokens": 153,
+          "prompt_tokens": 39,
+          "total_tokens": 192,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 3.8039,
+        "completion_tokens": 153,
+        "client_tok_s": 40.222,
+        "content": "# MoE 模型：推理快 vs. 训练贵\n\n## 推理快的原因\n\nMoE 模型在推理时，每个 token 只激活少数几个专家（如 8 选 2），实际参与计算的参数量远小于模型的总参数量，因此单次推理的计算量（FLOPs）大幅降低。\n\n## 训练成本高的原因\n\n训练时需要所有专家同时处理不同样本，导致模型总参数量巨大、显存占用高；同时负载均衡、通信开销（多专家分布在不同设备上）以及路由学习的不稳定性，都进一步推高了训练的时间和资源成本。\n\n---\n\n**一句话总结：** 推理时\"按需调用\"所以快，训练时\"全员上阵\"所以贵。",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 701.779,
+          "prompt_per_token_ms": 17.994333333333334,
+          "prompt_per_second": 55.573050775244056,
+          "predicted_n": 153,
+          "predicted_ms": 3059.797,
+          "predicted_per_token_ms": 20.130243421052633,
+          "predicted_per_second": 49.67649814677248,
+          "draft_n": 88,
+          "draft_n_accepted": 64
+        },
+        "usage": {
+          "completion_tokens": 153,
+          "prompt_tokens": 39,
+          "total_tokens": 192,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      },
+      {
+        "elapsed_s": 3.5803,
+        "completion_tokens": 153,
+        "client_tok_s": 42.734,
+        "content": "# MoE 模型：推理快 vs. 训练贵\n\n## 推理快的原因\n\nMoE 模型在推理时，每个 token 只激活少数几个专家（如 8 选 2），实际参与计算的参数量远小于模型的总参数量，因此单次推理的计算量（FLOPs）大幅降低。\n\n## 训练成本高的原因\n\n训练时需要所有专家同时处理不同样本，导致模型总参数量巨大、显存占用高；同时负载均衡、通信开销（多专家分布在不同设备上）以及路由学习的不稳定性，都进一步推高了训练的时间和资源成本。\n\n---\n\n**一句话总结：** 推理时\"按需调用\"所以快，训练时\"全员上阵\"所以贵。",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 669.048,
+          "prompt_per_token_ms": 17.155076923076923,
+          "prompt_per_second": 58.291781755569104,
+          "predicted_n": 153,
+          "predicted_ms": 2906.867,
+          "predicted_per_token_ms": 19.124125000000003,
+          "predicted_per_second": 52.28997405110037,
+          "draft_n": 88,
+          "draft_n_accepted": 64
+        },
+        "usage": {
+          "completion_tokens": 153,
+          "prompt_tokens": 39,
+          "total_tokens": 192,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 3
+      }
+    ],
+    "math": [
+      {
+        "elapsed_s": 6.2227,
+        "completion_tokens": 256,
+        "client_tok_s": 41.14,
+        "content": "# 计算 17 × 23\n\n## 逐步计算\n\n使用分配律，将 23 拆分为 20 + 3：\n\n$$17 \\times 23 = 17 \\times (20 + 3)$$\n\n**第一步：** 17 × 20 = 340\n\n**第二步：** 17 × 3 = 51\n\n**第三步：** 340 + 51 = **391**\n\n---\n\n## 验算\n\n### 方法一：交换律验算（23 × 17）\n\n将 17 拆分为 10 + 7：\n\n- 23 × 10 = 230\n- 23 × 7 = 161\n- 230 + 161 = **391** ✅\n\n### 方法二：除法验算（391 ÷ 17）\n\n- 17 × 20 = 340，余 391 − 340 = 51\n- 17 × 3 = 51，余 51 −",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 849.427,
+          "prompt_per_token_ms": 22.35334210526316,
+          "prompt_per_second": 44.73603970676703,
+          "predicted_n": 256,
+          "predicted_ms": 5369.422,
+          "predicted_per_token_ms": 21.056556862745097,
+          "predicted_per_second": 47.491145229412034,
+          "draft_n": 128,
+          "draft_n_accepted": 127
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 38,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 5.3718,
+        "completion_tokens": 256,
+        "client_tok_s": 47.656,
+        "content": "# 计算 17 × 23\n\n## 逐步计算\n\n使用分配律，将 23 拆分为 20 + 3：\n\n$$17 \\times 23 = 17 \\times (20 + 3)$$\n\n**第一步：** 17 × 20 = 340\n\n**第二步：** 17 × 3 = 51\n\n**第三步：** 340 + 51 = **391**\n\n---\n\n## 验算\n\n### 方法一：交换律验算（23 × 17）\n\n将 17 拆分为 10 + 7：\n\n- 23 × 10 = 230\n- 23 × 7 = 161\n- 230 + 161 = **391** ✅\n\n### 方法二：除法验算（391 ÷ 17）\n\n- 17 × 20 = 340，余 391 − 340 = 51\n- 17 × 3 = 51，余 51 −",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 684.906,
+          "prompt_per_token_ms": 18.023842105263157,
+          "prompt_per_second": 55.48206615214351,
+          "predicted_n": 256,
+          "predicted_ms": 4649.233,
+          "predicted_per_token_ms": 18.232286274509804,
+          "predicted_per_second": 54.847756608455626,
+          "draft_n": 128,
+          "draft_n_accepted": 127
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 38,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      },
+      {
+        "elapsed_s": 5.2477,
+        "completion_tokens": 256,
+        "client_tok_s": 48.783,
+        "content": "# 计算 17 × 23\n\n## 逐步计算\n\n使用分配律，将 23 拆分为 20 + 3：\n\n$$17 \\times 23 = 17 \\times (20 + 3)$$\n\n**第一步：** 17 × 20 = 340\n\n**第二步：** 17 × 3 = 51\n\n**第三步：** 340 + 51 = **391**\n\n---\n\n## 验算\n\n### 方法一：交换律验算（23 × 17）\n\n将 17 拆分为 10 + 7：\n\n- 23 × 10 = 230\n- 23 × 7 = 161\n- 230 + 161 = **391** ✅\n\n### 方法二：除法验算（391 ÷ 17）\n\n- 17 × 20 = 340，余 391 − 340 = 51\n- 17 × 3 = 51，余 51 −",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 675.229,
+          "prompt_per_token_ms": 17.769184210526316,
+          "prompt_per_second": 56.27720373384437,
+          "predicted_n": 256,
+          "predicted_ms": 4568.705,
+          "predicted_per_token_ms": 17.91649019607843,
+          "predicted_per_second": 55.81450323450519,
+          "draft_n": 128,
+          "draft_n_accepted": 127
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 38,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 3
+      }
+    ],
+    "code": [
+      {
+        "elapsed_s": 7.2589,
+        "completion_tokens": 256,
+        "client_tok_s": 35.267,
+        "content": "```python\nimport heapq\n\nclass RunningMedian:\n    def __init__(self):\n        self.max_heap = []  # 最大堆（存负数），存较小的一半\n        self.min_heap = []  # 最小堆，存较大的一半\n\n    def add(self, num):\n        # 先加入最大堆，再把最大堆堆顶移到最小堆，保证最大堆所有元素 <= 最小堆所有元素\n        heapq.heappush(self.max_heap, -num)\n        heapq.heappush(self.min_heap, -heapq.heappop(self.max_heap))\n        # 保持平衡：最大堆比最小堆多至多1个\n        if len(self.min_heap) > len(self.max_heap):\n            heapq.heappush(self.max_heap, -heapq.heappop(self.min_heap))\n\n    def median(self):\n        if len(self.max_heap) > len(self.min_heap):\n            return -self.max_heap[0]\n        return (-self.max_heap[0] + self.min_heap[0]) / 2\n\n\ndef running_median(nums):\n    \"\"\"\n    对每个前缀计算中位数，返回中位数列表。\n    使用对顶",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 1299.358,
+          "prompt_per_token_ms": 25.477607843137253,
+          "prompt_per_second": 39.25015276775146,
+          "predicted_n": 256,
+          "predicted_ms": 5955.444,
+          "predicted_per_token_ms": 23.35468235294118,
+          "predicted_per_second": 42.817966217128394,
+          "draft_n": 131,
+          "draft_n_accepted": 123
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 51,
+          "total_tokens": 307,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 6.2089,
+        "completion_tokens": 256,
+        "client_tok_s": 41.231,
+        "content": "```python\nimport heapq\n\nclass RunningMedian:\n    def __init__(self):\n        self.max_heap = []  # 最大堆（存负数），存较小的一半\n        self.min_heap = []  # 最小堆，存较大的一半\n\n    def add(self, num):\n        # 先加入最大堆，再把最大堆堆顶移到最小堆，保证最大堆所有元素 <= 最小堆所有元素\n        heapq.heappush(self.max_heap, -num)\n        heapq.heappush(self.min_heap, -heapq.heappop(self.max_heap))\n        # 保持平衡：最大堆比最小堆多至多1个\n        if len(self.min_heap) > len(self.max_heap):\n            heapq.heappush(self.max_heap, -heapq.heappop(self.min_heap))\n\n    def median(self):\n        if len(self.max_heap) > len(self.min_heap):\n            return -self.max_heap[0]\n        return (-self.max_heap[0] + self.min_heap[0]) / 2\n\n\ndef running_median(nums):\n    \"\"\"\n    对每个前缀计算中位数，返回中位数列表。\n    使用对顶",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 1118.893,
+          "prompt_per_token_ms": 21.93907843137255,
+          "prompt_per_second": 45.58076598924115,
+          "predicted_n": 256,
+          "predicted_ms": 5051.677,
+          "predicted_per_token_ms": 19.810498039215684,
+          "predicted_per_second": 50.47828671548083,
+          "draft_n": 132,
+          "draft_n_accepted": 122
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 51,
+          "total_tokens": 307,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      },
+      {
+        "elapsed_s": 6.1209,
+        "completion_tokens": 256,
+        "client_tok_s": 41.824,
+        "content": "```python\nimport heapq\n\nclass RunningMedian:\n    def __init__(self):\n        self.max_heap = []  # 最大堆（存负数），存较小的一半\n        self.min_heap = []  # 最小堆，存较大的一半\n\n    def add(self, num):\n        # 先加入最大堆，再把最大堆堆顶移到最小堆，保证最大堆所有元素 <= 最小堆所有元素\n        heapq.heappush(self.max_heap, -num)\n        heapq.heappush(self.min_heap, -heapq.heappop(self.max_heap))\n        # 保持平衡：最大堆比最小堆多至多1个\n        if len(self.min_heap) > len(self.max_heap):\n            heapq.heappush(self.max_heap, -heapq.heappop(self.min_heap))\n\n    def median(self):\n        if len(self.max_heap) > len(self.min_heap):\n            return -self.max_heap[0]\n        return (-self.max_heap[0] + self.min_heap[0]) / 2\n\n\ndef running_median(nums):\n    \"\"\"\n    对每个前缀计算中位数，返回中位数列表。\n    使用对顶",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 1068.291,
+          "prompt_per_token_ms": 20.946882352941174,
+          "prompt_per_second": 47.73980123393345,
+          "predicted_n": 256,
+          "predicted_ms": 5048.607,
+          "predicted_per_token_ms": 19.798458823529412,
+          "predicted_per_second": 50.508981982554786,
+          "draft_n": 132,
+          "draft_n_accepted": 122
+        },
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 51,
+          "total_tokens": 307,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 3
+      }
+    ],
+    "reasoning": [
+      {
+        "elapsed_s": 6.2508,
+        "completion_tokens": 232,
+        "client_tok_s": 37.115,
+        "content": "# 鸡兔同笼问题\n\n**设未知数：** 鸡 $x$ 只，兔 $y$ 只。\n\n$$\\begin{cases} x + y = 35 \\\\ 2x + 4y = 94 \\end{cases}$$\n\n**推理过程：**\n\n1. 由第一个方程：$x = 35 - y$\n2. 代入第二个方程：$2(35 - y) + 4y = 94$\n3. 展开：$70 - 2y + 4y = 94$\n4. 化简：$2y = 24$，得 $y = 12$\n5. 所以 $x = 35 - 12 = 23$\n\n**结果：鸡 23 只，兔 12 只。**\n\n**验证：** 23 + 12 = 35 ✓，23×2 + 12×4 = 46 + 48 = 94 ✓",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 1202.47,
+          "prompt_per_token_ms": 21.86309090909091,
+          "prompt_per_second": 45.73918684042013,
+          "predicted_n": 232,
+          "predicted_ms": 5044.139,
+          "predicted_per_token_ms": 21.836099567099566,
+          "predicted_per_second": 45.79572450323038,
+          "draft_n": 117,
+          "draft_n_accepted": 114
+        },
+        "usage": {
+          "completion_tokens": 232,
+          "prompt_tokens": 55,
+          "total_tokens": 287,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 5.5172,
+        "completion_tokens": 232,
+        "client_tok_s": 42.05,
+        "content": "# 鸡兔同笼问题\n\n**设未知数：** 鸡 $x$ 只，兔 $y$ 只。\n\n$$\\begin{cases} x + y = 35 \\\\ 2x + 4y = 94 \\end{cases}$$\n\n**推理过程：**\n\n1. 由第一个方程：$x = 35 - y$\n2. 代入第二个方程：$2(35 - y) + 4y = 94$\n3. 展开：$70 - 2y + 4y = 94$\n4. 化简：$2y = 24$，得 $y = 12$\n5. 所以 $x = 35 - 12 = 23$\n\n**结果：鸡 23 只，兔 12 只。**\n\n**验证：** 23 + 12 = 35 ✓，23×2 + 12×4 = 46 + 48 = 94 ✓",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 1065.806,
+          "prompt_per_token_ms": 19.37829090909091,
+          "prompt_per_second": 51.60413808892049,
+          "predicted_n": 232,
+          "predicted_ms": 4411.551,
+          "predicted_per_token_ms": 19.09762337662338,
+          "predicted_per_second": 52.36253644126521,
+          "draft_n": 117,
+          "draft_n_accepted": 114
+        },
+        "usage": {
+          "completion_tokens": 232,
+          "prompt_tokens": 55,
+          "total_tokens": 287,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      },
+      {
+        "elapsed_s": 5.1931,
+        "completion_tokens": 232,
+        "client_tok_s": 44.675,
+        "content": "# 鸡兔同笼问题\n\n**设未知数：** 鸡 $x$ 只，兔 $y$ 只。\n\n$$\\begin{cases} x + y = 35 \\\\ 2x + 4y = 94 \\end{cases}$$\n\n**推理过程：**\n\n1. 由第一个方程：$x = 35 - y$\n2. 代入第二个方程：$2(35 - y) + 4y = 94$\n3. 展开：$70 - 2y + 4y = 94$\n4. 化简：$2y = 24$，得 $y = 12$\n5. 所以 $x = 35 - 12 = 23$\n\n**结果：鸡 23 只，兔 12 只。**\n\n**验证：** 23 + 12 = 35 ✓，23×2 + 12×4 = 46 + 48 = 94 ✓",
+        "reasoning_content": null,
+        "finish_reason": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 931.7,
+          "prompt_per_token_ms": 16.94,
+          "prompt_per_second": 59.031877213695395,
+          "predicted_n": 232,
+          "predicted_ms": 4257.498,
+          "predicted_per_token_ms": 18.43072727272727,
+          "predicted_per_second": 54.257218676321166,
+          "draft_n": 117,
+          "draft_n_accepted": 114
+        },
+        "usage": {
+          "completion_tokens": 232,
+          "prompt_tokens": 55,
+          "total_tokens": 287,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 3
+      }
+    ]
+  }
+}

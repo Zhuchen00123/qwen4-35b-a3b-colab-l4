@@ -43,6 +43,20 @@
 
 15 GiB 缓存更快，但只剩约 1.1 GiB 显存余量；最终选择 12 GiB + 256K，给长上下文、视觉和突发请求留下更稳的余量。
 
+### MTP 档位扫描
+
+使用同一台 L4、`UD-Q5_K_M`、128K 上下文、12 GiB 专家缓存、`CPU_SHARE=0.0`、视觉开启，扫描 `--spec-draft-n-max 0/1/2/3/4`。每个档位 12 次短请求，llama.cpp commit `a274a39`。
+
+| MTP depth | 客户端中位 tok/s | 服务端中位 tok/s | Draft 接受率 | 显存 | 结论 |
+|---:|---:|---:|---:|---:|---|
+| 0（关闭） | 37.93 | 44.74 | — | 18,192 MiB | 基线 |
+| **1** | **41.53** | **50.49** | **91.97%** | **19,008 MiB** | **最快，保持默认** |
+| 2 | 40.60 | 48.39 | 67.12% | 19,010 MiB | 略慢于 depth 1 |
+| 3 | 38.06 | 44.85 | 49.78% | 18,988 MiB | 收益消失 |
+| 4 | 34.37 | 39.27 | 40.85% | 18,990 MiB | 明显变慢 |
+
+MTP 会改变实际生成路径：本轮 `temperature=0` 下，各 MTP 档位与关闭 MTP 的逐 token 输出均不一致；但中文、数学、代码、推理四类语义 smoke test 全部通过。原始结果与汇总见 [results/mtp](results/mtp)。
+
 ### 功能与质量验收
 
 - 中文解释、数学验算、Python 代码、鸡兔同笼：输出正常，数学结果正确。
@@ -117,6 +131,9 @@ scripts/remote_tunnel.py    API key + 临时 Cloudflare 隧道
 scripts/bench_server.py     文本 / 视觉基准
 scripts/needle_test.py      长上下文盲检索
 scripts/run_tuning.sh       调优配置扫描
+scripts/run_mtp_sweep.sh    MTP depth 0–4 扫描入口
+scripts/remote_mtp_one.py   单档位远端基准
+scripts/analyze_mtp.py      MTP 结果汇总
 results/                   原始 JSON 实测结果
 ```
 

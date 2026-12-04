@@ -54,9 +54,8 @@ def build_llama():
         "-DLLAMA_BUILD_TESTS=OFF",
         "-DBUILD_SHARED_LIBS=OFF",
     ], log_name="cmake-llama.log")
-    run(["cmake", "--build", str(LLAMA / "build"), "--target", "llama-server", "llama-bench", "-j", "8"], log_name="build-llama.log")
+    run(["cmake", "--build", str(LLAMA / "build"), "--target", "llama-server", "-j", "12"], log_name="build-llama.log")
     run([str(LLAMA / "build/bin/llama-server"), "--version"])
-    run([str(LLAMA / "build/bin/llama-bench"), "--version"])
 
 
 def download_model():

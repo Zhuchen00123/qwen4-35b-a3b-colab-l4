@@ -1,0 +1,72 @@
+{
+  "0": {
+    "runs": 12,
+    "client_median_tok_s": 37.927,
+    "client_min_tok_s": 25.64,
+    "client_max_tok_s": 43.601,
+    "server_median_tok_s": 44.738,
+    "draft_n": 0,
+    "draft_n_accepted": 0,
+    "acceptance_rate": null,
+    "mean_draft_length": null,
+    "exact_match_vs_depth0": 1.0,
+    "vram_mib": 18192,
+    "rss_kib": 41613260
+  },
+  "1": {
+    "runs": 12,
+    "client_median_tok_s": 41.528,
+    "client_min_tok_s": 25.704,
+    "client_max_tok_s": 48.783,
+    "server_median_tok_s": 50.494,
+    "draft_n": 1394,
+    "draft_n_accepted": 1282,
+    "acceptance_rate": 0.91966,
+    "mean_draft_length": 1.9304,
+    "exact_match_vs_depth0": 0.0,
+    "vram_mib": 19008,
+    "rss_kib": 43151212
+  },
+  "2": {
+    "runs": 12,
+    "client_median_tok_s": 40.602,
+    "client_min_tok_s": 28.849,
+    "client_max_tok_s": 49.346,
+    "server_median_tok_s": 48.39,
+    "draft_n": 2263,
+    "draft_n_accepted": 1519,
+    "acceptance_rate": 0.67123,
+    "mean_draft_length": 1.1785,
+    "exact_match_vs_depth0": 0.0,
+    "vram_mib": 19010,
+    "rss_kib": 43180344
+  },
+  "3": {
+    "runs": 12,
+    "client_median_tok_s": 38.062,
+    "client_min_tok_s": 28.227,
+    "client_max_tok_s": 43.847,
+    "server_median_tok_s": 44.85,
+    "draft_n": 3431,
+    "draft_n_accepted": 1708,
+    "acceptance_rate": 0.49781,
+    "mean_draft_length": 0.8359,
+    "exact_match_vs_depth0": 0.0,
+    "vram_mib": 18988,
+    "rss_kib": 43190084
+  },
+  "4": {
+    "runs": 12,
+    "client_median_tok_s": 34.37,
+    "client_min_tok_s": 24.571,
+    "client_max_tok_s": 42.383,
+    "server_median_tok_s": 39.269,
+    "draft_n": 4047,
+    "draft_n_accepted": 1653,
+    "acceptance_rate": 0.40845,
+    "mean_draft_length": 0.6627,
+    "exact_match_vs_depth0": 0.0,
+    "vram_mib": 18990,
+    "rss_kib": 43210436
+  }
+}

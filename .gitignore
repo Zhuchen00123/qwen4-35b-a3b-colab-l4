@@ -12,7 +12,7 @@ __pycache__/
 *qwen4-tunnel.json*
 
 # Local logs
-results/*.log
+results/**/*.log
 
 # OS / editor
 .DS_Store

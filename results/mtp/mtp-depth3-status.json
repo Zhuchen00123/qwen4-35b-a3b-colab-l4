@@ -1,0 +1,4 @@
+{
+  "gpu": "NVIDIA L4, 23034 MiB, 18988 MiB, 50 %",
+  "ps": "PID   RSS    VSZ     ELAPSED CMD\n  21191 43190084 137837984 01:23 /content/llama.cpp/build/bin/llama-server -m /content/Qwen4-35B-A3B-GGUF/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf --mmproj /content/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf -ngl 99 --cpu-moe --fit off --moe-cache-mib 12288 --moe-cache-cpu-share 0.0 -fa on --jinja --load-mode mmap --lazy-mode off -ot per_layer_token_embd=CPU -c 131072 --cache-type-k q8_0 --cache-type-v q8_0 -np 1 -t 8 -b 2048 -ub 256 --alias Qwen4-35B-A3B --slots --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --spec-type draft-mtp --spec-draft-n-max 3 --metrics --host 127.0.0.1 --port 8000"
+}

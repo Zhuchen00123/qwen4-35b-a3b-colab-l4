@@ -1,0 +1,29 @@
+{
+  "chars": 180058,
+  "position": "middle",
+  "elapsed_s": 285.783,
+  "expected": "QWEN4-BLUE-9417",
+  "content": "QWEN4-BLUE-9417",
+  "pass": true,
+  "usage": {
+    "completion_tokens": 13,
+    "prompt_tokens": 96061,
+    "total_tokens": 96074,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 96061,
+    "prompt_ms": 285084.48,
+    "prompt_per_token_ms": 2.9677442458437864,
+    "prompt_per_second": 336.9562594217686,
+    "predicted_n": 13,
+    "predicted_ms": 528.181,
+    "predicted_per_token_ms": 44.01508333333334,
+    "predicted_per_second": 22.71948441916691,
+    "draft_n": 6,
+    "draft_n_accepted": 6
+  }
+}

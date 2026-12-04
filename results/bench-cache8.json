@@ -1,0 +1,259 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "cases": {
+    "zh": [
+      {
+        "elapsed_s": 6.444,
+        "completion_tokens": 160,
+        "client_tok_s": 24.829,
+        "content": "# MoE 模型：推理快 vs. 训练贵\n\n## 推理快的原因\n\nMoE 模型虽然总参数量巨大，但每次推理时只激活其中少数几个专家（Expert），实际参与计算的参数量远小于模型总规模，因此单次推理的计算量（FLOPs）很低，速度很快。\n\n## 训练成本高的原因\n\n1. **总参数量大**：模型包含大量专家，显存和存储开销远超同等激活参数量的稠密模型。\n2. **负载均衡问题**：需要额外机制（如辅助损失）确保各专家被均匀使用，否则会出现\"专家坍塌\"，导致部分专家闲置、部分过载，降低训练效率。\n3. **通信开销大**：在分布式训练中，",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 2195.076,
+          "prompt_per_token_ms": 56.284,
+          "prompt_per_second": 17.767038590007818,
+          "predicted_n": 160,
+          "predicted_ms": 4245.564,
+          "predicted_per_token_ms": 26.701660377358493,
+          "predicted_per_second": 37.45085458610446,
+          "draft_n": 92,
+          "draft_n_accepted": 67
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 39,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 4.8285,
+        "completion_tokens": 160,
+        "client_tok_s": 33.137,
+        "content": "# MoE 模型：推理快 vs. 训练贵\n\n## 推理快的原因\n\nMoE 模型在推理时，每个 token 只激活少数几个专家（如 8 选 2），实际参与计算的参数量远小于模型总参数量，因此单次推理的 FLOPs 很低，速度接近一个\"小模型\"。\n\n## 训练成本高的原因\n\n1. **显存开销大**：所有专家参数必须同时驻留在显存中，总参数量巨大，对硬件要求极高。\n2. **负载不均衡**：路由机制可能导致部分专家过载、部分闲置，降低 GPU 利用率，需要额外的辅助损失来平衡。\n3. **通信瓶颈**：在分布式训练中，token 需要被",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 974.371,
+          "prompt_per_token_ms": 24.983871794871796,
+          "prompt_per_second": 40.025821786567946,
+          "predicted_n": 160,
+          "predicted_ms": 3817.132,
+          "predicted_per_token_ms": 24.007119496855346,
+          "predicted_per_second": 41.654310094594585,
+          "draft_n": 90,
+          "draft_n_accepted": 68
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 39,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      }
+    ],
+    "math": [
+      {
+        "elapsed_s": 5.9362,
+        "completion_tokens": 160,
+        "client_tok_s": 26.953,
+        "content": "# 计算 17 × 23\n\n## 逐步计算\n\n使用分配律，将 23 拆分为 20 + 3：\n\n$$17 \\times 23 = 17 \\times (20 + 3)$$\n\n**第一步：** 17 × 20 = 340\n\n**第二步：** 17 × 3 = 51\n\n**第三步：** 340 + 51 = **391**\n\n---\n\n## 验算\n\n**方法：用除法反向验证**\n\n$$391 \\div 23 = ?$$\n\n- 23 × 10 = 230，余 391 − 230 =",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 1122.146,
+          "prompt_per_token_ms": 29.530157894736842,
+          "prompt_per_second": 33.86368618700241,
+          "predicted_n": 160,
+          "predicted_ms": 4776.135,
+          "predicted_per_token_ms": 30.03858490566038,
+          "predicted_per_second": 33.29051628565775,
+          "draft_n": 82,
+          "draft_n_accepted": 76
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 38,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 5.0465,
+        "completion_tokens": 160,
+        "client_tok_s": 31.705,
+        "content": "# 计算 17 × 23\n\n## 逐步计算\n\n使用分配律，将 23 拆分为 20 + 3：\n\n$$17 \\times 23 = 17 \\times (20 + 3)$$\n\n**第一步：** 17 × 20 = 340\n\n**第二步：** 17 × 3 = 51\n\n**第三步：** 340 + 51 = **391**\n\n---\n\n## 验算\n\n**方法：用除法反向验证**\n\n$$391 \\div 23 = ?$$\n\n- 23 × 10 = 230，余 391 − 230 =",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 920.31,
+          "prompt_per_token_ms": 24.218684210526316,
+          "prompt_per_second": 41.29043474481425,
+          "predicted_n": 160,
+          "predicted_ms": 4088.557,
+          "predicted_per_token_ms": 25.714194968553457,
+          "predicted_per_second": 38.889026128289274,
+          "draft_n": 82,
+          "draft_n_accepted": 76
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 38,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      }
+    ],
+    "code": [
+      {
+        "elapsed_s": 6.5542,
+        "completion_tokens": 160,
+        "client_tok_s": 24.412,
+        "content": "```python\nimport heapq\n\nclass RunningMedian:\n    \"\"\"\n    使用最大堆(左半部分)和最小堆(右半部分)维护在线中位数。\n    - max_heap: 存较小的一半（取负模拟最大堆）\n    - min_heap: 存较大的一半\n    保证: len(max_heap) == len(min_heap) 或 len(max_heap) == len(min_heap) + 1\n    \"\"\"\n\n    def __init__(self):\n        self.max_heap = []  # 较小的一半，存负数\n        self.min_heap = []  # 较大的一半\n\n    def add(self, num):\n        # 1. 先加入最大堆\n        heapq.heappush(self.max_heap,",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 1622.245,
+          "prompt_per_token_ms": 31.808725490196075,
+          "prompt_per_second": 31.437914741608086,
+          "predicted_n": 160,
+          "predicted_ms": 4927.885,
+          "predicted_per_token_ms": 30.99298742138365,
+          "predicted_per_second": 32.265363335386276,
+          "draft_n": 83,
+          "draft_n_accepted": 75
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 51,
+          "total_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 6.1242,
+        "completion_tokens": 160,
+        "client_tok_s": 26.126,
+        "content": "## 思路\n\n使用**两个堆**（最大堆 + 最小堆）维护数据的动态分区：\n\n- **最大堆 `lo`**：存较小的一半\n- **最小堆 `hi`**：存较大的一半\n- 始终保持 `len(lo)` 和 `len(hi)` 大小相差不超过 1\n\n中位数即可在 O(1) 时间从堆顶获取。\n\n```python\nimport heapq\n\n\nclass running_median:\n    def __init__(self):\n        self.lo = []  # 最大堆（存负数模拟），放较小的一半\n        self.hi = []  # 最小堆，放较大的一半\n\n    def add(self, num):\n        \"\"\"加入一个数字，O(log n)",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 1571.638,
+          "prompt_per_token_ms": 30.81643137254902,
+          "prompt_per_second": 32.450220725128816,
+          "predicted_n": 160,
+          "predicted_ms": 4515.122,
+          "predicted_per_token_ms": 28.396993710691827,
+          "predicted_per_second": 35.214995298022956,
+          "draft_n": 85,
+          "draft_n_accepted": 73
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 51,
+          "total_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      }
+    ],
+    "reasoning": [
+      {
+        "elapsed_s": 6.2503,
+        "completion_tokens": 160,
+        "client_tok_s": 25.599,
+        "content": "# 鸡兔同笼问题\n\n**设鸡 x 只，兔 y 只。**\n\n列方程：\n- 头：x + y = 35\n- 腿：2x + 4y = 94\n\n**推理过程：**\n\n由第一个方程：x = 35 - y\n\n代入第二个方程：\n2(35 - y) + 4y = 94\n70 - 2y + 4y = 94\n2y = 24\n**y = 12（兔）**\n\nx = 35 - 12 = **23（鸡）**\n\n✅ **鸡 23 只，兔 12 只。**\n\n验证：23",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 1585.377,
+          "prompt_per_token_ms": 28.825036363636364,
+          "prompt_per_second": 34.692063780413115,
+          "predicted_n": 160,
+          "predicted_ms": 4627.545,
+          "predicted_per_token_ms": 29.104056603773586,
+          "predicted_per_second": 34.35947138277424,
+          "draft_n": 82,
+          "draft_n_accepted": 77
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 55,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 1
+      },
+      {
+        "elapsed_s": 5.2202,
+        "completion_tokens": 160,
+        "client_tok_s": 30.65,
+        "content": "# 鸡兔同笼问题\n\n## 简要推理\n\n**假设法：**\n\n假设全部是鸡（2条腿）：\n- 35只鸡 → 35 × 2 = 70 条腿\n- 实际94条腿，多出 94 - 70 = 24 条腿\n- 每把一只鸡换成兔，腿增加 4 - 2 = 2 条\n- 需要换：24 ÷ 2 = **12只兔**\n\n## 结果\n\n> **鸡 = 23 只，兔 = 12 只**\n\n**验证：** 23 + 12 = 35 ✓，23×2 + ",
+        "reasoning_content": null,
+        "finish_reason": "length",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 1274.789,
+          "prompt_per_token_ms": 23.177981818181816,
+          "prompt_per_second": 43.14439487632855,
+          "predicted_n": 160,
+          "predicted_ms": 3906.337,
+          "predicted_per_token_ms": 24.5681572327044,
+          "predicted_per_second": 40.70309346070244,
+          "draft_n": 84,
+          "draft_n_accepted": 75
+        },
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 55,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "run": 2
+      }
+    ]
+  },
+  "summary": {
+    "runs": 8,
+    "median_tok_s": 26.54,
+    "min_tok_s": 24.412,
+    "max_tok_s": 33.137
+  }
+}

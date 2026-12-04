@@ -1,0 +1,20 @@
+# Local reference checkout
+community-qwen4-fit/
+
+# Python
+__pycache__/
+*.pyc
+
+# Colab and secrets
+.env
+*.key
+*qwen4-api.key*
+*qwen4-tunnel.json*
+
+# Local logs
+results/*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
